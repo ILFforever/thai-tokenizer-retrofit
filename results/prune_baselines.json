@@ -1,0 +1,414 @@
+[
+  {
+    "variant": "ours",
+    "k": 2483,
+    "possible": true,
+    "pruned_used_by_english": 0,
+    "pruned_used_by_code": 0,
+    "pruned_used_by_thai": 0,
+    "orphans": 0,
+    "en_wikipedia_identical": 0.976,
+    "en_wikipedia_change": 0.00010380986716174156,
+    "en_wikipedia_ci": [
+      4.1502612836863406e-05,
+      0.00017750703190055894
+    ],
+    "en_opus_change": 0.001091483073616395,
+    "code_change": 0.001452549038917228,
+    "code_ci": [
+      0.0005808384861649696,
+      0.002535865970874074
+    ],
+    "th_wikipedia_change": -0.6437785847145299,
+    "th_wikipedia_ci": [
+      -0.6470644221996309,
+      -0.6403683491744757
+    ],
+    "th_news_change": -0.6661422052556056,
+    "th_news_ci": [
+      -0.6684597510390904,
+      -0.6636694984356364
+    ],
+    "th_social_change": -0.6112254422979295,
+    "th_social_ci": [
+      -0.6161162216656904,
+      -0.6062835840257408
+    ],
+    "ko_change": 0.3904641035641103,
+    "ru_change": 0.17579608395235535,
+    "zh_change": 0.12889672416217635,
+    "ja_change": 0.10203081294676553
+  },
+  {
+    "variant": "ours (EN only)",
+    "k": 2483,
+    "possible": true,
+    "pruned_used_by_english": 0,
+    "pruned_used_by_code": 895,
+    "pruned_used_by_thai": 0,
+    "orphans": 0,
+    "en_wikipedia_identical": 0.972,
+    "en_wikipedia_change": 0.0001643843883469831,
+    "en_wikipedia_ci": [
+      7.544402483161683e-05,
+      0.0002640484553286804
+    ],
+    "en_opus_change": 0.0011082751209028352,
+    "code_change": 0.00500390834169373,
+    "code_ci": [
+      0.003661561576692174,
+      0.006665553765221155
+    ],
+    "th_wikipedia_change": -0.6437227407322164,
+    "th_wikipedia_ci": [
+      -0.6471906331595797,
+      -0.6403115379167932
+    ],
+    "th_news_change": -0.666140883639282,
+    "th_news_ci": [
+      -0.6683375410524773,
+      -0.6636519271977921
+    ],
+    "th_social_change": -0.6112145247310184,
+    "th_social_ci": [
+      -0.6165275198037922,
+      -0.6057412235783992
+    ],
+    "ko_change": 0.4069304178634301,
+    "ru_change": 0.03914195209603033,
+    "zh_change": 0.4433270795962396,
+    "ja_change": 0.36396039603960406
+  },
+  {
+    "variant": "least used",
+    "k": 2483,
+    "possible": true,
+    "pruned_used_by_english": 0,
+    "pruned_used_by_code": 0,
+    "pruned_used_by_thai": 0,
+    "orphans": 79,
+    "en_wikipedia_identical": 0.84675,
+    "en_wikipedia_change": 0.0006309658303405019,
+    "en_wikipedia_ci": [
+      0.0005389514876474877,
+      0.0007265394564093253
+    ],
+    "en_opus_change": 0.0014105319720580933,
+    "code_change": 0.0028558591273626366,
+    "code_ci": [
+      0.0018824248824726997,
+      0.0039347160899589895
+    ],
+    "th_wikipedia_change": -0.6437753064240701,
+    "th_wikipedia_ci": [
+      -0.6471993000922683,
+      -0.6403047011372813
+    ],
+    "th_news_change": -0.666140883639282,
+    "th_news_ci": [
+      -0.668333388888924,
+      -0.6636187049682624
+    ],
+    "th_social_change": -0.6112145247310184,
+    "th_social_ci": [
+      -0.6164027601284033,
+      -0.6057916977167873
+    ],
+    "ko_change": 0.3904748771275095,
+    "ru_change": 0.14643498879276806,
+    "zh_change": 0.12932373893448657,
+    "ja_change": 0.10203081294676553
+  },
+  {
+    "variant": "last ids",
+    "k": 2483,
+    "possible": true,
+    "pruned_used_by_english": 916,
+    "pruned_used_by_code": 727,
+    "pruned_used_by_thai": 472,
+    "orphans": 0,
+    "en_wikipedia_identical": 0.90825,
+    "en_wikipedia_change": 0.0006904144310577731,
+    "en_wikipedia_ci": [
+      0.00042743785810550605,
+      0.0010739895971265678
+    ],
+    "en_opus_change": 0.0010746910263299547,
+    "code_change": 0.0009663144030085391,
+    "code_ci": [
+      0.000166529831199691,
+      0.002209179437628439
+    ],
+    "th_wikipedia_change": -0.6431958403241935,
+    "th_wikipedia_ci": [
+      -0.6466479581907223,
+      -0.6397281226538623
+    ],
+    "th_news_change": -0.6661190769699434,
+    "th_news_ci": [
+      -0.6683591732312479,
+      -0.6634790692615781
+    ],
+    "th_social_change": -0.6074370465797992,
+    "th_social_ci": [
+      -0.6130172694920238,
+      -0.6012941125052764
+    ],
+    "ko_change": 0.664272062641807,
+    "ru_change": 0.00022692329066553718,
+    "zh_change": 0.6363754848932806,
+    "ja_change": 0.6085423789015674
+  },
+  {
+    "variant": "ours",
+    "k": 3219,
+    "possible": false,
+    "max_k": 2483
+  },
+  {
+    "variant": "ours (EN only)",
+    "k": 3219,
+    "possible": true,
+    "pruned_used_by_english": 0,
+    "pruned_used_by_code": 1196,
+    "pruned_used_by_thai": 0,
+    "orphans": 0,
+    "en_wikipedia_identical": 0.9635,
+    "en_wikipedia_change": 0.00019140647958226786,
+    "en_wikipedia_ci": [
+      9.140113638861358e-05,
+      0.0003095502564085528
+    ],
+    "en_opus_change": 0.0011250671681890534,
+    "code_change": 0.007804373649775709,
+    "code_ci": [
+      0.006133604504050094,
+      0.009651025588522044
+    ],
+    "th_wikipedia_change": -0.663286673839717,
+    "th_wikipedia_ci": [
+      -0.6669544775661544,
+      -0.6593996846023598
+    ],
+    "th_news_change": -0.6862403550918739,
+    "th_news_ci": [
+      -0.688675663056897,
+      -0.6838177401395598
+    ],
+    "th_social_change": -0.6304840303290009,
+    "th_social_ci": [
+      -0.6353173467568243,
+      -0.6253468735468865
+    ],
+    "ko_change": 0.4069304178634301,
+    "ru_change": 0.08228979493544264,
+    "zh_change": 0.44731598064199707,
+    "ja_change": 0.36580384495848683
+  },
+  {
+    "variant": "least used",
+    "k": 3219,
+    "possible": true,
+    "pruned_used_by_english": 315,
+    "pruned_used_by_code": 175,
+    "pruned_used_by_thai": 72,
+    "orphans": 126,
+    "en_wikipedia_identical": 0.66125,
+    "en_wikipedia_change": 0.0018868175204933557,
+    "en_wikipedia_ci": [
+      0.0017325776712091567,
+      0.0020531254885252093
+    ],
+    "en_opus_change": 0.003123320795271445,
+    "code_change": 0.004646925950773317,
+    "code_ci": [
+      0.0034348956786172113,
+      0.006097808548255257
+    ],
+    "th_wikipedia_change": -0.6632226906535035,
+    "th_wikipedia_ci": [
+      -0.6667136890081568,
+      -0.6594235566205218
+    ],
+    "th_news_change": -0.6862406854959546,
+    "th_news_ci": [
+      -0.688425023334621,
+      -0.6837273283992231
+    ],
+    "th_social_change": -0.6304458188448123,
+    "th_social_ci": [
+      -0.6355545758821847,
+      -0.624740142109121
+    ],
+    "ko_change": 0.4938816933456007,
+    "ru_change": 0.23094307467165587,
+    "zh_change": 0.22155892975349767,
+    "ja_change": 0.1983181636549305
+  },
+  {
+    "variant": "last ids",
+    "k": 3219,
+    "possible": true,
+    "pruned_used_by_english": 1447,
+    "pruned_used_by_code": 1327,
+    "pruned_used_by_thai": 820,
+    "orphans": 14775,
+    "en_wikipedia_identical": 0.0,
+    "en_wikipedia_change": 0.5218472481715615,
+    "en_wikipedia_ci": [
+      0.5134858077169069,
+      0.5321569065032266
+    ],
+    "en_opus_change": 0.48742275658248246,
+    "code_change": 0.4355123620540029,
+    "code_ci": [
+      0.4093887093155504,
+      0.46412995112506383
+    ],
+    "th_wikipedia_change": -0.6438259503594477,
+    "th_wikipedia_ci": [
+      -0.648380392611255,
+      -0.6388809641378521
+    ],
+    "th_news_change": -0.6815800055309643,
+    "th_news_ci": [
+      -0.683992406437731,
+      -0.6787941683760528
+    ],
+    "th_social_change": -0.5983754660436376,
+    "th_social_ci": [
+      -0.6055455253046371,
+      -0.5905149507634095
+    ],
+    "ko_change": 1.1440446973598304,
+    "ru_change": 3.5958218327992144,
+    "zh_change": 1.3858841606673091,
+    "ja_change": 1.5278497535852238
+  },
+  {
+    "variant": "ours",
+    "k": 4339,
+    "possible": false,
+    "max_k": 2483
+  },
+  {
+    "variant": "ours (EN only)",
+    "k": 4339,
+    "possible": true,
+    "pruned_used_by_english": 0,
+    "pruned_used_by_code": 1828,
+    "pruned_used_by_thai": 0,
+    "orphans": 0,
+    "en_wikipedia_identical": 0.9555,
+    "en_wikipedia_change": 0.00023711885058830262,
+    "en_wikipedia_ci": [
+      0.0001200273298131993,
+      0.0003795220755749007
+    ],
+    "en_opus_change": 0.0011418592154754936,
+    "code_change": 0.023942439666898574,
+    "code_ci": [
+      0.02144419644995721,
+      0.026768223555775128
+    ],
+    "th_wikipedia_change": -0.6829474860825265,
+    "th_wikipedia_ci": [
+      -0.686276660863143,
+      -0.6793374270993253
+    ],
+    "th_news_change": -0.7061544698550881,
+    "th_news_ci": [
+      -0.7084779757202411,
+      -0.7037597622237568
+    ],
+    "th_social_change": -0.6502612027883465,
+    "th_social_ci": [
+      -0.6555635236501061,
+      -0.6449178302740297
+    ],
+    "ko_change": 0.40693903671414944,
+    "ru_change": 0.20723190634088517,
+    "zh_change": 0.44752520073124136,
+    "ja_change": 0.36584114016782854
+  },
+  {
+    "variant": "least used",
+    "k": 4339,
+    "possible": true,
+    "pruned_used_by_english": 1074,
+    "pruned_used_by_code": 614,
+    "pruned_used_by_thai": 165,
+    "orphans": 175,
+    "en_wikipedia_identical": 0.501,
+    "en_wikipedia_change": 0.0035545309178885987,
+    "en_wikipedia_ci": [
+      0.003344904223932854,
+      0.003771434677186436
+    ],
+    "en_opus_change": 0.004617813003761517,
+    "code_change": 0.005785576680433113,
+    "code_ci": [
+      0.004388044247378486,
+      0.007408112200131045
+    ],
+    "th_wikipedia_change": -0.6827727192876749,
+    "th_wikipedia_ci": [
+      -0.6863391926224656,
+      -0.6793705592275565
+    ],
+    "th_news_change": -0.7061584347040587,
+    "th_news_ci": [
+      -0.7084547239587895,
+      -0.7037212525642975
+    ],
+    "th_social_change": -0.6500155575328482,
+    "th_social_ci": [
+      -0.6552729313656337,
+      -0.6445755325564899
+    ],
+    "ko_change": 0.6600983841809613,
+    "ru_change": 0.4469740473852879,
+    "zh_change": 0.3012717837556036,
+    "ja_change": 0.3677911468276873
+  },
+  {
+    "variant": "last ids",
+    "k": 4339,
+    "possible": true,
+    "pruned_used_by_english": 2322,
+    "pruned_used_by_code": 1991,
+    "pruned_used_by_thai": 1122,
+    "orphans": 27333,
+    "en_wikipedia_identical": 0.0,
+    "en_wikipedia_change": 2.6172829692594437,
+    "en_wikipedia_ci": [
+      2.577249795836073,
+      2.653344305111217
+    ],
+    "en_opus_change": 2.9098434981192907,
+    "code_change": 1.7138970782837766,
+    "code_ci": [
+      1.6492082532237848,
+      1.778288388657825
+    ],
+    "th_wikipedia_change": -0.6374895801233407,
+    "th_wikipedia_ci": [
+      -0.6438657214358936,
+      -0.6303859137912242
+    ],
+    "th_news_change": -0.6969814613574254,
+    "th_news_ci": [
+      -0.6999532270361364,
+      -0.6939729273268846
+    ],
+    "th_social_change": -0.5863060958234847,
+    "th_social_ci": [
+      -0.5964483337339146,
+      -0.5759266299120841
+    ],
+    "ko_change": 1.1616616282301835,
+    "ru_change": 3.6032037863771924,
+    "zh_change": 1.4074972818537588,
+    "ja_change": 1.5388500643786354
+  }
+]
