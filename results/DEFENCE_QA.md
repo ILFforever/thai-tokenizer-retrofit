@@ -30,6 +30,16 @@ Qwen2.5 Thai entries its own regex can never produce, all untrained;
 list; (4) compares like-for-like with Typhoon on the same base; (5) reports
 per register and the cost to other languages. *(§3, `REFERENCES.md`)*
 
+**Q: Does your prune rule actually beat "least frequent"?**
+Yes, and I tested it with everything else fixed: same Thai tokens, same
+budget, only the removal rule changed. At 2,483 slots, least-frequent pruning
+changes how 15% of English documents are tokenized and leaves 79 entries the
+tokenizer can never produce; mine changes 2% and breaks none. At 4,339 slots
+the naive rule changes half of all English documents. The honest part: in
+raw token counts the gap at my budget is small (+0.06% vs +0.01%), and the
+cost to Korean/Chinese/Japanese is about the same. *(§7.4,
+`PRUNE_BASELINES.md`)*
+
 **Q: Your cover slide cites the Vowel Signs paper. Isn't the regex finding
 theirs?**
 Yes. Regmi et al. name `\p{L}+` dropping combining marks, with Thai worst at
@@ -94,7 +104,28 @@ Qwen2.5-0.5B after 2,000 steps is level: +0.3% / −0.2% / +3.1%. *(§8.5)*
 **Q: Any task-level evidence?**
 Belebele reading comprehension (900 questions per language). Mistral-7B Thai:
 control 36.3%, retrofit 33.9%, p = 0.28 - not a measurable difference.
-English unchanged. Qwen2.5-0.5B is the same story (p = 0.21). *(§8.5)*
+English unchanged. Qwen2.5-0.5B is the same story (p = 0.21). And a writing
+test: English-to-Thai translation scored with chrF. Retrofit vs control:
+Qwen2.5-0.5B +2.7 (p = 0.01), Mistral-7B −1.2 (p = 0.54, no difference),
+Mistral with the KL penalty +2.5 (p = 0.08), Qwen2.5-3B −3.8 (worse,
+significant). *(§8.5, `TRANSLATE.md`)*
+
+**Q: Is it actually faster, or just fewer tokens on paper?**
+Measured: translating into Thai on the same GPU, the retrofit writes Thai
+2.2x (Qwen-0.5B), 2.1x (Qwen-3B) and 3.9x (Mistral-7B) as fast as its
+control. Both generate the same tokens per second; each retrofit token just
+carries more Thai. For Mistral, GPU time per 1,000 Thai characters goes from
+124 s to 32 s. *(§8.5)*
+
+**Q: Your trained models are slower than the original in tokens/s. Why?**
+They run with the LoRA adapter unmerged, which halves generation speed. That
+is why I compare speed with the control - same adapter - not the original.
+Merging the adapter removes it. *(§8.5)*
+
+**Q: Your models loop and repeat themselves in the translations.**
+Small models do that with greedy decoding; the control loops even more
+often than the retrofit. I report a second score with each output cut to
+1.2x the reference length, and it gives the same conclusions. *(§8.5)*
 
 **Q: Qwen2.5-0.5B on Belebele is near chance (25%). Isn't that meaningless?**
 For 0.5B, largely yes, and I say so. That is why I also ran Qwen2.5-3B
@@ -184,7 +215,8 @@ digit string. *(§9)*
 **Q: Who benefits?**
 Teams that self-host an open-weight model - on-device, or for PDPA and data
 residency. For them Thai costs about a third of the tokens: cheaper, ~2.8x
-more Thai per context window, and ~1.8x faster Thai output in the showcase.
+more Thai per context window, and 2-4x faster Thai output (measured on the
+GPU, against an equally trained control).
 *(§9, §8.5)*
 
 ## F. Qwen2.5
@@ -231,6 +263,15 @@ policy - which parts you designed and checked yourself, and how the tools
 were used.
 
 ---
+
+## Results added 28 Nov (day before the presentation)
+
+- **Prune rule vs Csaki-style pruning:** same Thai additions; English docs
+  re-tokenized 2% (mine) vs 15% (least frequent), 0 vs 79 broken entries;
+  at 4,339 slots 4.5% vs 50%. *(`PRUNE_BASELINES.md`)*
+- **Writing test (EN→TH translation, chrF) + measured speed:** retrofit
+  2.1-3.9x faster Thai output than control; quality level (0.5B, Mistral),
+  worse on 3B (−3.8). *(`TRANSLATE.md`)*
 
 ## Results added 6 Oct (overnight GPU runs)
 

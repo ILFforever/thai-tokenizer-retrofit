@@ -14,6 +14,19 @@ draft generated 28 September 2026 from the numbers in `results/`
   to **1.33x**, and changes English by **+0.01%**. The vocabulary stays the same
   size. At Typhoon's own budget (3,219) the fixed-size retrofit beats Typhoon's
   vocabulary expansion on all three domains.
+- **The prune rule is what keeps English intact.** With the same Thai
+  additions, Csaki-style "least frequent first" pruning re-tokenizes 15% of
+  held-out English documents and leaves 79 entries the tokenizer can no
+  longer produce; this project's rule re-tokenizes 2% and breaks none. At
+  4,339 slots the naive rule changes half of all English documents (this
+  rule: 4.5%), and pruning the highest ids without the dependency check adds
+  262% to English (§7.4).
+- **The retrofitted models write Thai 2-4x faster at the same GPU cost per
+  token.** Translating English into Thai, an equally trained retrofit
+  produces Thai text 2.2x (Qwen2.5-0.5B), 2.1x (Qwen2.5-3B) and 3.9x
+  (Mistral-7B) as fast as its control. Translation quality (chrF) is level or
+  better for Qwen2.5-0.5B and Mistral-7B, and 3.8 points worse for
+  Qwen2.5-3B - the same model that lags on every other measure (§8.5).
 - **GPT-4's cl100k and Qwen2.5 cannot be fixed this way.** Their regex matches
   letters with `\p{L}+`, which excludes Thai vowel and tone marks, so every
   mark is cut off its consonant before the vocabulary is consulted. Qwen2.5
@@ -148,7 +161,8 @@ look at Thai vocabularies.
    (Mistral-7B) with **English and code non-regression by construction**
    (a protect corpus rather than "least frequent"), a merge-safe prune rule,
    a published prune list, and a like-for-like comparison with Typhoon's
-   expansion of the same base.
+   expansion of the same base. The rule is tested against Csaki-style
+   least-frequent pruning with everything else held fixed (§7.4).
 4. **Per-register** results (encyclopaedic, news, informal social), a
    formal-only ablation, and the **collateral cost** to the languages whose
    slots are freed.
@@ -455,6 +469,43 @@ margin.
   and Wikipedia boilerplate (`เกล้าเจ้าอยู่หัว`, `ผู้แทนราษฎร`,
   `แหล่งข้อมูลอื่น`) where the equal-weight vocabulary has everyday words
   (`ไม่ได้`, `วันนี้`, `ตอนนี้`, `แบบนี้`, `ลูกค้า`).
+
+**Does the prune rule matter? Against Csaki-style pruning.**
+*Source: `PRUNE_BASELINES.md` (`src/prune_baselines.py`).* Csaki et al.
+(2023) freed slots by removing the least frequent tokens. To test whether
+this project's rule earns its complexity, everything else was held fixed -
+the same base, the same added Thai tokens and merges, the same budgets - and
+only the choice of removed entries changed. *Least used* removes the entries
+with the lowest usage on the same English, code and Thai corpora, with no
+dependency check; *last ids* removes the highest ids (the latest, rarest BPE
+merges) with no corpus at all. Both naive rules keep the special, byte and
+base-byte tokens and every token the new Thai merges need, which any working
+tokenizer requires. *Orphans* are kept entries the tokenizer can no longer
+produce because a piece they are built from was removed. English is 4,000
+held-out English Wikipedia documents, whole documents (the Week 4 check's
+99.55% counts shorter samples).
+
+| Slots | Rule | English tokens | English docs unchanged | Python tokens | Removed entries English used | Orphans |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 2,483 | **this project** | **+0.01%** | **97.6%** | +0.15% | **0** | **0** |
+| 2,483 | least used | +0.06% | 84.7% | +0.29% | 0 | 79 |
+| 2,483 | last ids | +0.07% | 90.8% | +0.10% | 916 | 0 |
+| 4,339 | **this project, English only** | **+0.02%** | **95.5%** | +2.39% | **0** | **0** |
+| 4,339 | least used | +0.36% | 50.1% | +0.58% | 1,074 | 175 |
+| 4,339 | last ids | +261.7% | 0.0% | +171.4% | 2,322 | 27,333 |
+
+Thai reductions are identical under every rule at 2,483 slots (−64.4 /
+−66.6 / −61.1%), so the rule decides only who pays. At this project's own
+budget the naive rules cost little in token counts (+0.06%), but they change
+how one English document in seven is split - and every changed split is
+input the model never saw in training - against one in forty here. The 79
+orphans of *least used* are the same failure as Qwen2.5's 1,578 dead Thai
+entries (§7.5): present in the vocabulary, impossible to emit. The gap
+widens with the budget; removing the highest ids without the dependency
+check orphans most of the vocabulary. One cost is *not* lower under this
+rule: at 2,483 slots the naive rules charge Korean, Chinese and Japanese
+about the same as this one (+39 / +13 / +10%), because those are the unused
+entries any rule finds first.
 
 **BLOOM**, the secondary target, has far more room: of its 250,680 entries
 only 77,741 are used by English, code or Thai, and 170,347 can be freed. From
@@ -943,6 +994,45 @@ characters instead of 26.3). Both were redone with `src/hf_tok.py`, which
 loads the saved pipeline and checks it against the `tokenizers` library;
 every Mistral folder was checked and is unaffected.
 
+**Writing Thai: translation quality and speed (GPU extra).** Bits per
+character and Belebele both measure reading. To test writing, every arm
+translated FLORES-200 English passages into Thai (the passages Belebele is
+built on, from its parallel English and Thai configurations), one-shot prompt,
+greedy decoding, one passage at a time on the laptop GPU
+(`src/translate_eval.py`, `TRANSLATE.md`). Quality is **chrF**, a character
+n-gram score that needs no Thai word segmentation and does not depend on the
+tokenizer; retrofit vs control is a paired bootstrap over passages. Every arm
+gets the same amount of *text* to write (1.5x the reference in its own
+tokens). Small models often loop past the end of the passage under greedy
+decoding, so a second score cuts each output to 1.2x the reference length
+in characters; both scores tell the same story.
+
+| Retrofit vs equally trained control | Passages | chrF difference [95% CI] | loops cut | Thai chars/s, control → retrofit | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5-0.5B, 2,000 steps | 100 | **+2.7** [+0.8, +4.5], p = 0.01 | +1.8, p = 0.06 | 50 → 108 | **2.2x** |
+| Qwen2.5-3B, 4-bit, 2,000 steps | 40 | **−3.8** [−6.8, −1.2], p < 0.01 | −4.2, p < 0.01 | 14 → 30 | **2.1x** |
+| Mistral-7B, 4-bit, 1,000 steps | 30 | −1.2 [−5.0, +2.5], p = 0.54 | −0.4, p = 0.82 | 8 → 31 | **3.9x** |
+| Mistral-7B + English KL penalty | 30 | +2.5 [−0.5, +5.3], p = 0.08 | +2.7, p = 0.08 | 8 → 27 | **3.4x** |
+
+**The speed gain is the token saving, delivered.** Control and retrofit
+generate about the same number of tokens per second (26 vs 27 for
+Qwen2.5-0.5B, 8.1 vs 8.3 for Mistral-7B); each retrofit token carries two to
+four times as much Thai, so Thai text arrives that much faster and costs that
+much less GPU time: for Mistral-7B, 124 GPU-seconds per 1,000 Thai
+characters fall to 32. Compare against the control, not the original: the
+trained arms run their LoRA adapter unmerged, which halves tokens per second
+(Mistral-7B original 16.9 vs control 8.1), so a retrofit-vs-original speed
+ratio understates the gain; merging the adapter removes that overhead.
+
+**Quality follows the pattern of every other measure.** Qwen2.5-0.5B
+translates at least as well as its control; Mistral-7B shows no measurable
+difference, and its KL-penalty version is slightly ahead; Qwen2.5-3B is
+clearly behind, as it is on bits per character and Belebele. Training on the
+project's mix costs translation quality in *both* Mistral arms (original
+25.3, control 21.2), so the fair comparison is again with the control. The
+Mistral and 3B runs are small (30 and 40 passages) and their intervals are
+wide.
+
 The **Thai Token Meter** page runs all seven tokenizers in the browser with a
 250-line JavaScript BPE that reproduces the originals exactly (identical ids
 on all 2,114 held-out test texts for every tokenizer), so anyone can paste
@@ -977,9 +1067,11 @@ extra ran on a CPU. The full initialisation-and-tuning comparison used small
 models (BLOOM-560m, Qwen2.5-0.5B); Mistral-7B was evaluated on 40 passages per
 domain, tuned for 160 steps on the CPU, and - the extra - trained for up to
 1,000 QLoRA steps in 4-bit on a laptop GPU (§8.5), so its trained numbers are
-for 4-bit weights. Bits per character is the only quality measure.
-These results show the direction and rough size of the effect, not the
-downstream task quality of a properly tuned 7B model.
+for 4-bit weights. Quality is measured by bits per character, Belebele
+reading comprehension and English-to-Thai translation (chrF on 30-100
+passages); no other downstream task was tested. These results show the
+direction and rough size of the effect, not the downstream task quality of a
+properly tuned 7B model.
 
 **Data.** The social domain is small (189k evaluation characters) and comes
 from brand-monitoring posts, so brand and product names are over-represented
@@ -1016,7 +1108,9 @@ vocabulary's training data.
    tokens on Wikipedia, 66.6% on news and 61.1% on social text, takes the Thai
    penalty from 3.92x to 1.33x and nearly triples effective context, while
    English moves by +0.01% and 99.55% of English samples get identical token
-   ids. This is far above the plan's 15% target. It should not be set
+   ids. The Thai reduction is far above the plan's 15% target. The prune
+   rule is what protects English: Csaki-style least-frequent pruning with the
+   same Thai additions re-tokenizes 15% of English documents instead of 2%. It should not be set
    against the Indic 26.7% that motivated the project: that figure compares
    two different tokenizers, not a tokenizer before and after its retrofit,
    and a character-level Thai baseline leaves much more to gain than o200k
@@ -1045,7 +1139,10 @@ vocabulary's training data.
    English drifting 7% more than the control's - half of which a KL penalty
    to the original model removes at no Thai cost. Qwen2.5-3B, also strong in
    Thai, is still 11-12% behind its control after 2,000 steps, while
-   Qwen2.5-0.5B is level (§8.5).
+   Qwen2.5-0.5B is level (§8.5). Writing tells the same story: the
+   retrofitted models produce Thai 2-4x faster than their controls, with
+   translation quality level for Qwen2.5-0.5B and Mistral-7B and 3.8 chrF
+   points lower for Qwen2.5-3B.
 
 **What to do next.**
 
@@ -1093,6 +1190,8 @@ only. Corpora download on first use and are cached in `~/.cache/thaitok`.
 | Acceptance checks | `python src/verify_retrofit.py tokenizers/<name> [--base BLOOM]`, then `--summary` | ~3 min each |
 | Evaluation | `python src/evaluate.py`; `python src/run_baseline.py --retrofits --out BASELINE_after` | ~5 / ~35 min |
 | Robustness | `python src/robustness.py` | ~5 min |
+| Prune-rule baselines | `python src/prune_baselines.py` | ~15 min |
+| Translation + speed (GPU extra) | `python src/translate_eval.py --kind ... --name ...` per arm (commands in the script), then `--summary` | ~15-50 min per arm on an RTX 4070 laptop |
 | Embedding experiment | `python src/embed_adapt.py --tokenizer tokenizers/bloom-th5000` | ~2.5 h |
 | Qwen study | `python src/qwen_unreachable.py`; `python src/qwen_repair.py` | ~5 min; ~1 h |
 | Tests | `python -m pytest tests` | <1 min |

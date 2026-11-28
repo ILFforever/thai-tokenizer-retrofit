@@ -62,7 +62,7 @@ td[style*="right"], th[style*="right"] { font-variant-numeric: tabular-nums; }
 }
 </style>
 <div class="layout">
-  <aside aria-label="Contents"><div class="eyebrow">Contents</div><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#1-problem">1. Problem</a></li><li><a href="#2-research-questions">2. Research questions</a></li><li><a href="#3-prior-work-and-what-is-new-here">3. Prior work, and what is new here</a></li><li><a href="#4-data">4. Data</a></li><li><a href="#5-metrics">5. Metrics</a></li><li><a href="#6-method">6. Method</a></li><li class="sub"><ol><li><a href="#61-decomposing-the-penalty-week-2">6.1 Decomposing the penalty (Week 2)</a></li><li><a href="#62-candidates-week-3">6.2 Candidates (Week 3)</a></li><li><a href="#63-the-retrofit-week-4">6.3 The retrofit (Week 4)</a></li><li><a href="#64-evaluation-week-5">6.4 Evaluation (Week 5)</a></li><li><a href="#65-embedding-adaptation-week-6">6.5 Embedding adaptation (Week 6)</a></li></ol></li><li><a href="#7-results">7. Results</a></li><li class="sub"><ol><li><a href="#71-the-baseline-reproduces-one-of-its-diagnostics-did-not">7.1 The baseline reproduces; one of its diagnostics did not</a></li><li><a href="#72-where-the-penalty-comes-from">7.2 Where the penalty comes from</a></li><li><a href="#73-what-the-candidates-promise">7.3 What the candidates promise</a></li><li><a href="#74-the-retrofit">7.4 The retrofit</a></li><li><a href="#75-qwen25s-thai-vocabulary-it-cannot-use">7.5 Qwen2.5's Thai vocabulary it cannot use</a></li><li><a href="#76-what-the-swapped-rows-need">7.6 What the swapped rows need</a></li></ol></li><li><a href="#8-robustness-fairness-and-cost">8. Robustness, fairness and cost</a></li><li class="sub"><ol><li><a href="#81-the-word-segmenter-does-not-drive-any-conclusion">8.1 The word segmenter does not drive any conclusion</a></li><li><a href="#82-register-the-retrofit-widens-the-formalinformal-gap-like-every-thai-capable-tokenizer">8.2 Register: the retrofit widens the formal/informal gap, like every Thai-capable tokenizer</a></li><li><a href="#83-embedding-row-accounting">8.3 Embedding-row accounting</a></li><li><a href="#84-who-pays-for-the-freed-slots">8.4 Who pays for the freed slots</a></li></ol></li><li><a href="#85-showcase-the-retrofit-in-a-working-model">8.5 Showcase: the retrofit in a working model</a></li><li><a href="#9-limitations-and-ethics">9. Limitations and ethics</a></li><li><a href="#10-conclusion-and-next-steps">10. Conclusion and next steps</a></li><li><a href="#appendix-the-proposals-ten-components">Appendix: the proposal's ten components</a></li><li><a href="#appendix-reproducing-every-number">Appendix: reproducing every number</a></li><li><a href="#references">References</a></li></ol><a class="dash" href="https://claude.ai/artifact/2AQJGmJ8gcX2JqMcPPKruJ">Open the results dashboard →</a><br><a class="dash" href="https://claude.ai/artifact/AYE74dz6n21h5tJt856RUJ">Try the live Thai Token Meter →</a></aside>
+  <aside aria-label="Contents"><div class="eyebrow">Contents</div><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#1-problem">1. Problem</a></li><li><a href="#2-research-questions">2. Research questions</a></li><li><a href="#3-prior-work-and-what-is-new-here">3. Prior work, and what is new here</a></li><li><a href="#4-data">4. Data</a></li><li><a href="#5-metrics">5. Metrics</a></li><li><a href="#6-method">6. Method</a></li><li class="sub"><ol><li><a href="#61-decomposing-the-penalty-week-2">6.1 Decomposing the penalty (Week 2)</a></li><li><a href="#62-candidates-week-3">6.2 Candidates (Week 3)</a></li><li><a href="#63-the-retrofit-week-4">6.3 The retrofit (Week 4)</a></li><li><a href="#64-evaluation-week-5">6.4 Evaluation (Week 5)</a></li><li><a href="#65-embedding-adaptation-week-6">6.5 Embedding adaptation (Week 6)</a></li></ol></li><li><a href="#7-results">7. Results</a></li><li class="sub"><ol><li><a href="#71-the-baseline-reproduces-one-of-its-diagnostics-did-not">7.1 The baseline reproduces; one of its diagnostics did not</a></li><li><a href="#72-where-the-penalty-comes-from">7.2 Where the penalty comes from</a></li><li><a href="#73-what-the-candidates-promise">7.3 What the candidates promise</a></li><li><a href="#74-the-retrofit">7.4 The retrofit</a></li><li><a href="#75-qwen25s-thai-vocabulary-it-cannot-use">7.5 Qwen2.5's Thai vocabulary it cannot use</a></li><li><a href="#76-what-the-swapped-rows-need">7.6 What the swapped rows need</a></li></ol></li><li><a href="#8-robustness-fairness-and-cost">8. Robustness, fairness and cost</a></li><li class="sub"><ol><li><a href="#81-the-word-segmenter-does-not-drive-any-conclusion">8.1 The word segmenter does not drive any conclusion</a></li><li><a href="#82-register-the-retrofit-widens-the-formalinformal-gap-like-every-thai-capable-tokenizer">8.2 Register: the retrofit widens the formal/informal gap, like every Thai-capable tokenizer</a></li><li><a href="#83-embedding-row-accounting">8.3 Embedding-row accounting</a></li><li><a href="#84-who-pays-for-the-freed-slots">8.4 Who pays for the freed slots</a></li></ol></li><li><a href="#85-showcase-the-retrofit-in-a-working-model">8.5 Showcase: the retrofit in a working model</a></li><li><a href="#9-limitations-and-ethics">9. Limitations and ethics</a></li><li><a href="#10-conclusion-and-next-steps">10. Conclusion and next steps</a></li><li><a href="#appendix-the-proposals-ten-components">Appendix: the proposal's ten components</a></li><li><a href="#appendix-reproducing-every-number">Appendix: reproducing every number</a></li><li><a href="#references">References</a></li></ol></aside>
   <main><h1 id="retrofitting-thai-into-an-open-weight-tokenizer-at-fixed-vocabulary-size">Retrofitting Thai into an open-weight tokenizer at fixed vocabulary size</h1>
 <p>Tanabodhi Mukura (Dean) · CEDT, Chulalongkorn University · AI course project ·
 draft generated 28 September 2026 from the numbers in <code>results/</code></p>
@@ -77,6 +77,19 @@ draft generated 28 September 2026 from the numbers in <code>results/</code></p>
   to <strong>1.33x</strong>, and changes English by <strong>+0.01%</strong>. The vocabulary stays the same
   size. At Typhoon's own budget (3,219) the fixed-size retrofit beats Typhoon's
   vocabulary expansion on all three domains.</li>
+<li><strong>The prune rule is what keeps English intact.</strong> With the same Thai
+  additions, Csaki-style "least frequent first" pruning re-tokenizes 15% of
+  held-out English documents and leaves 79 entries the tokenizer can no
+  longer produce; this project's rule re-tokenizes 2% and breaks none. At
+  4,339 slots the naive rule changes half of all English documents (this
+  rule: 4.5%), and pruning the highest ids without the dependency check adds
+  262% to English (§7.4).</li>
+<li><strong>The retrofitted models write Thai 2-4x faster at the same GPU cost per
+  token.</strong> Translating English into Thai, an equally trained retrofit
+  produces Thai text 2.2x (Qwen2.5-0.5B), 2.1x (Qwen2.5-3B) and 3.9x
+  (Mistral-7B) as fast as its control. Translation quality (chrF) is level or
+  better for Qwen2.5-0.5B and Mistral-7B, and 3.8 points worse for
+  Qwen2.5-3B - the same model that lags on every other measure (§8.5).</li>
 <li><strong>GPT-4's cl100k and Qwen2.5 cannot be fixed this way.</strong> Their regex matches
   letters with <code>\p{L}+</code>, which excludes Thai vowel and tone marks, so every
   mark is cut off its consonant before the vocabulary is consulted. Qwen2.5
@@ -199,7 +212,8 @@ look at Thai vocabularies.</p>
    (Mistral-7B) with <strong>English and code non-regression by construction</strong>
    (a protect corpus rather than "least frequent"), a merge-safe prune rule,
    a published prune list, and a like-for-like comparison with Typhoon's
-   expansion of the same base.</li>
+   expansion of the same base. The rule is tested against Csaki-style
+   least-frequent pruning with everything else held fixed (§7.4).</li>
 <li><strong>Per-register</strong> results (encyclopaedic, news, informal social), a
    formal-only ablation, and the <strong>collateral cost</strong> to the languages whose
    slots are freed.</li>
@@ -624,6 +638,101 @@ margin.</p>
   <code>แหล่งข้อมูลอื่น</code>) where the equal-weight vocabulary has everyday words
   (<code>ไม่ได้</code>, <code>วันนี้</code>, <code>ตอนนี้</code>, <code>แบบนี้</code>, <code>ลูกค้า</code>).</li>
 </ul>
+<p><strong>Does the prune rule matter? Against Csaki-style pruning.</strong>
+<em>Source: <code>PRUNE_BASELINES.md</code> (<code>src/prune_baselines.py</code>).</em> Csaki et al.
+(2023) freed slots by removing the least frequent tokens. To test whether
+this project's rule earns its complexity, everything else was held fixed -
+the same base, the same added Thai tokens and merges, the same budgets - and
+only the choice of removed entries changed. <em>Least used</em> removes the entries
+with the lowest usage on the same English, code and Thai corpora, with no
+dependency check; <em>last ids</em> removes the highest ids (the latest, rarest BPE
+merges) with no corpus at all. Both naive rules keep the special, byte and
+base-byte tokens and every token the new Thai merges need, which any working
+tokenizer requires. <em>Orphans</em> are kept entries the tokenizer can no longer
+produce because a piece they are built from was removed. English is 4,000
+held-out English Wikipedia documents, whole documents (the Week 4 check's
+99.55% counts shorter samples).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Slots</th>
+<th>Rule</th>
+<th style="text-align: right;">English tokens</th>
+<th style="text-align: right;">English docs unchanged</th>
+<th style="text-align: right;">Python tokens</th>
+<th style="text-align: right;">Removed entries English used</th>
+<th style="text-align: right;">Orphans</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2,483</td>
+<td><strong>this project</strong></td>
+<td style="text-align: right;"><strong>+0.01%</strong></td>
+<td style="text-align: right;"><strong>97.6%</strong></td>
+<td style="text-align: right;">+0.15%</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">2,483</td>
+<td>least used</td>
+<td style="text-align: right;">+0.06%</td>
+<td style="text-align: right;">84.7%</td>
+<td style="text-align: right;">+0.29%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td style="text-align: right;">2,483</td>
+<td>last ids</td>
+<td style="text-align: right;">+0.07%</td>
+<td style="text-align: right;">90.8%</td>
+<td style="text-align: right;">+0.10%</td>
+<td style="text-align: right;">916</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">4,339</td>
+<td><strong>this project, English only</strong></td>
+<td style="text-align: right;"><strong>+0.02%</strong></td>
+<td style="text-align: right;"><strong>95.5%</strong></td>
+<td style="text-align: right;">+2.39%</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">4,339</td>
+<td>least used</td>
+<td style="text-align: right;">+0.36%</td>
+<td style="text-align: right;">50.1%</td>
+<td style="text-align: right;">+0.58%</td>
+<td style="text-align: right;">1,074</td>
+<td style="text-align: right;">175</td>
+</tr>
+<tr>
+<td style="text-align: right;">4,339</td>
+<td>last ids</td>
+<td style="text-align: right;">+261.7%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">+171.4%</td>
+<td style="text-align: right;">2,322</td>
+<td style="text-align: right;">27,333</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thai reductions are identical under every rule at 2,483 slots (−64.4 /
+−66.6 / −61.1%), so the rule decides only who pays. At this project's own
+budget the naive rules cost little in token counts (+0.06%), but they change
+how one English document in seven is split - and every changed split is
+input the model never saw in training - against one in forty here. The 79
+orphans of <em>least used</em> are the same failure as Qwen2.5's 1,578 dead Thai
+entries (§7.5): present in the vocabulary, impossible to emit. The gap
+widens with the budget; removing the highest ids without the dependency
+check orphans most of the vocabulary. One cost is <em>not</em> lower under this
+rule: at 2,483 slots the naive rules charge Korean, Chinese and Japanese
+about the same as this one (+39 / +13 / +10%), because those are the unused
+entries any rule finds first.</p>
 <p><strong>BLOOM</strong>, the secondary target, has far more room: of its 250,680 entries
 only 77,741 are used by English, code or Thai, and 170,347 can be freed. From
 <code>BASELINE_after.md</code> (the Week 1 harness re-run with every retrofit added):</p>
@@ -1677,6 +1786,81 @@ split the old way (that run's Thai passages cost 51.7 tokens per 100
 characters instead of 26.3). Both were redone with <code>src/hf_tok.py</code>, which
 loads the saved pipeline and checks it against the <code>tokenizers</code> library;
 every Mistral folder was checked and is unaffected.</p>
+<p><strong>Writing Thai: translation quality and speed (GPU extra).</strong> Bits per
+character and Belebele both measure reading. To test writing, every arm
+translated FLORES-200 English passages into Thai (the passages Belebele is
+built on, from its parallel English and Thai configurations), one-shot prompt,
+greedy decoding, one passage at a time on the laptop GPU
+(<code>src/translate_eval.py</code>, <code>TRANSLATE.md</code>). Quality is <strong>chrF</strong>, a character
+n-gram score that needs no Thai word segmentation and does not depend on the
+tokenizer; retrofit vs control is a paired bootstrap over passages. Every arm
+gets the same amount of <em>text</em> to write (1.5x the reference in its own
+tokens). Small models often loop past the end of the passage under greedy
+decoding, so a second score cuts each output to 1.2x the reference length
+in characters; both scores tell the same story.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Retrofit vs equally trained control</th>
+<th style="text-align: right;">Passages</th>
+<th style="text-align: right;">chrF difference [95% CI]</th>
+<th style="text-align: right;">loops cut</th>
+<th style="text-align: right;">Thai chars/s, control → retrofit</th>
+<th style="text-align: right;">Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5-0.5B, 2,000 steps</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><strong>+2.7</strong> [+0.8, +4.5], p = 0.01</td>
+<td style="text-align: right;">+1.8, p = 0.06</td>
+<td style="text-align: right;">50 → 108</td>
+<td style="text-align: right;"><strong>2.2x</strong></td>
+</tr>
+<tr>
+<td>Qwen2.5-3B, 4-bit, 2,000 steps</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><strong>−3.8</strong> [−6.8, −1.2], p &lt; 0.01</td>
+<td style="text-align: right;">−4.2, p &lt; 0.01</td>
+<td style="text-align: right;">14 → 30</td>
+<td style="text-align: right;"><strong>2.1x</strong></td>
+</tr>
+<tr>
+<td>Mistral-7B, 4-bit, 1,000 steps</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">−1.2 [−5.0, +2.5], p = 0.54</td>
+<td style="text-align: right;">−0.4, p = 0.82</td>
+<td style="text-align: right;">8 → 31</td>
+<td style="text-align: right;"><strong>3.9x</strong></td>
+</tr>
+<tr>
+<td>Mistral-7B + English KL penalty</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">+2.5 [−0.5, +5.3], p = 0.08</td>
+<td style="text-align: right;">+2.7, p = 0.08</td>
+<td style="text-align: right;">8 → 27</td>
+<td style="text-align: right;"><strong>3.4x</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The speed gain is the token saving, delivered.</strong> Control and retrofit
+generate about the same number of tokens per second (26 vs 27 for
+Qwen2.5-0.5B, 8.1 vs 8.3 for Mistral-7B); each retrofit token carries two to
+four times as much Thai, so Thai text arrives that much faster and costs that
+much less GPU time: for Mistral-7B, 124 GPU-seconds per 1,000 Thai
+characters fall to 32. Compare against the control, not the original: the
+trained arms run their LoRA adapter unmerged, which halves tokens per second
+(Mistral-7B original 16.9 vs control 8.1), so a retrofit-vs-original speed
+ratio understates the gain; merging the adapter removes that overhead.</p>
+<p><strong>Quality follows the pattern of every other measure.</strong> Qwen2.5-0.5B
+translates at least as well as its control; Mistral-7B shows no measurable
+difference, and its KL-penalty version is slightly ahead; Qwen2.5-3B is
+clearly behind, as it is on bits per character and Belebele. Training on the
+project's mix costs translation quality in <em>both</em> Mistral arms (original
+25.3, control 21.2), so the fair comparison is again with the control. The
+Mistral and 3B runs are small (30 and 40 passages) and their intervals are
+wide.</p>
 <p>The <strong>Thai Token Meter</strong> page runs all seven tokenizers in the browser with a
 250-line JavaScript BPE that reproduces the originals exactly (identical ids
 on all 2,114 held-out test texts for every tokenizer), so anyone can paste
@@ -1706,9 +1890,11 @@ extra ran on a CPU. The full initialisation-and-tuning comparison used small
 models (BLOOM-560m, Qwen2.5-0.5B); Mistral-7B was evaluated on 40 passages per
 domain, tuned for 160 steps on the CPU, and - the extra - trained for up to
 1,000 QLoRA steps in 4-bit on a laptop GPU (§8.5), so its trained numbers are
-for 4-bit weights. Bits per character is the only quality measure.
-These results show the direction and rough size of the effect, not the
-downstream task quality of a properly tuned 7B model.</p>
+for 4-bit weights. Quality is measured by bits per character, Belebele
+reading comprehension and English-to-Thai translation (chrF on 30-100
+passages); no other downstream task was tested. These results show the
+direction and rough size of the effect, not the downstream task quality of a
+properly tuned 7B model.</p>
 <p><strong>Data.</strong> The social domain is small (189k evaluation characters) and comes
 from brand-monitoring posts, so brand and product names are over-represented
 (<code>เบียร์ช้าง</code>, <code>โตโยต้า</code> appear among the added tokens); OPUS-100
@@ -1740,7 +1926,9 @@ vocabulary's training data.</p>
    tokens on Wikipedia, 66.6% on news and 61.1% on social text, takes the Thai
    penalty from 3.92x to 1.33x and nearly triples effective context, while
    English moves by +0.01% and 99.55% of English samples get identical token
-   ids. This is far above the plan's 15% target. It should not be set
+   ids. The Thai reduction is far above the plan's 15% target. The prune
+   rule is what protects English: Csaki-style least-frequent pruning with the
+   same Thai additions re-tokenizes 15% of English documents instead of 2%. It should not be set
    against the Indic 26.7% that motivated the project: that figure compares
    two different tokenizers, not a tokenizer before and after its retrofit,
    and a character-level Thai baseline leaves much more to gain than o200k
@@ -1769,7 +1957,10 @@ vocabulary's training data.</p>
    English drifting 7% more than the control's - half of which a KL penalty
    to the original model removes at no Thai cost. Qwen2.5-3B, also strong in
    Thai, is still 11-12% behind its control after 2,000 steps, while
-   Qwen2.5-0.5B is level (§8.5).</li>
+   Qwen2.5-0.5B is level (§8.5). Writing tells the same story: the
+   retrofitted models produce Thai 2-4x faster than their controls, with
+   translation quality level for Qwen2.5-0.5B and Mistral-7B and 3.8 chrF
+   points lower for Qwen2.5-3B.</li>
 </ol>
 <p><strong>What to do next.</strong></p>
 <ul>
@@ -1859,6 +2050,16 @@ only. Corpora download on first use and are cached in <code>~/.cache/thaitok</co
 <td>Robustness</td>
 <td><code>python src/robustness.py</code></td>
 <td>~5 min</td>
+</tr>
+<tr>
+<td>Prune-rule baselines</td>
+<td><code>python src/prune_baselines.py</code></td>
+<td>~15 min</td>
+</tr>
+<tr>
+<td>Translation + speed (GPU extra)</td>
+<td><code>python src/translate_eval.py --kind ... --name ...</code> per arm (commands in the script), then <code>--summary</code></td>
+<td>~15-50 min per arm on an RTX 4070 laptop</td>
 </tr>
 <tr>
 <td>Embedding experiment</td>
