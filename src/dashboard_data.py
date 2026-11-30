@@ -157,7 +157,7 @@ def main() -> None:
     # shows the matched pair (same run tag in both arms, e.g. "_s1000") with
     # the most steps; one-arm variants such as "_s1000_charbal" are never
     # paired. Every run is kept in "<key>_runs".
-    for key in ("mistral_adapt", "qwen_adapt"):
+    for key in ("mistral_adapt", "qwen_adapt", "qwen3b_adapt"):
         by_tag: dict[str, dict] = {}
         for p in sorted(RESULTS.glob(f"{key}_*.json")):
             d = json.loads(p.read_text(encoding="utf-8"))
@@ -170,6 +170,16 @@ def main() -> None:
             data[key] = max(paired, key=lambda a: a["control"]["meta"]["steps"])
     for p in sorted(RESULTS.glob("belebele_*.json")):
         data.setdefault("belebele", {})[p.stem.replace("belebele_", "")] = json.loads(p.read_text(encoding="utf-8"))
+    # prune-rule baselines (src/prune_baselines.py) and the writing test
+    # (src/translate_eval.py); per-passage translations are left out
+    for name in ("prune_baselines.json", "translate_summary.json"):
+        p = RESULTS / name
+        if p.exists():
+            data[name.split(".")[0]] = json.loads(p.read_text(encoding="utf-8"))
+    for p in sorted((RESULTS / "translate").glob("*.json")):
+        run = json.loads(p.read_text(encoding="utf-8"))
+        run.pop("items", None)
+        data.setdefault("translate", {})[p.stem] = run
     for p in sorted(RESULTS.glob("mistral_rows_*.json")):
         data.setdefault("mistral_rows", {})[p.stem.replace("mistral_rows_", "")] = json.loads(
             p.read_text(encoding="utf-8"))

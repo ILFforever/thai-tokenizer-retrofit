@@ -291,7 +291,7 @@ footer { padding-block: 40px 0; color: var(--muted); font-size: 13px; display: g
   </header>
 
   <nav class="toc" aria-label="Sections">
-    <a href="#problem">Problem</a><a href="#diagnosis">Diagnosis</a><a href="#example">One sentence</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#typhoon">vs Typhoon</a><a href="#fairness">Fairness</a><a href="#cost">Who pays</a><a href="#rows">Embedding rows</a><a href="#qwen">Qwen</a><a href="#corrections">Corrections</a><a href="#limits">Limits</a>
+    <a href="#problem">Problem</a><a href="#diagnosis">Diagnosis</a><a href="#example">One sentence</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#typhoon">vs Typhoon</a><a href="#fairness">Fairness</a><a href="#cost">Who pays</a><a href="#prune">Prune rule</a><a href="#rows">Embedding rows</a><a href="#qwen">Qwen</a><a href="#recipes">Training</a><a href="#writing">Writing</a><a href="#corrections">Corrections</a><a href="#limits">Limits</a>
   </nav>
 
   <section id="problem">
@@ -415,9 +415,27 @@ footer { padding-block: 40px 0; color: var(--muted); font-size: 13px; display: g
     </div>
   </section>
 
+<section id="prune">
+  <header>
+    <div class="eyebrow">9 · Prune rule</div>
+    <h2>Does the prune rule matter? It decides who pays, not how much Thai saves</h2>
+    <p class="tldr" id="prune-tldr"></p>
+  </header>
+  <div class="card">
+    <div class="head"><h3>English, code and orphans, by budget and rule</h3></div>
+    <div class="tablewrap" id="prune-tb"></div>
+    <p class="caption" id="prune-cap1"></p>
+  </div>
+  <div class="card">
+    <div class="head"><h3>Thai savings and other languages, strict budget</h3></div>
+    <div class="tablewrap" id="prune-th"></div>
+    <p class="caption" id="prune-cap2"></p>
+  </div>
+</section>
+
   <section id="rows">
     <header>
-      <div class="eyebrow">9 · Embedding rows</div>
+      <div class="eyebrow">10 · Embedding rows</div>
       <h2>"No retraining" needs a footnote: the swapped rows must be re-set</h2>
       <p class="tldr" id="rows-tldr"></p>
     </header>
@@ -426,7 +444,7 @@ footer { padding-block: 40px 0; color: var(--muted); font-size: 13px; display: g
 
   <section id="qwen">
     <header>
-      <div class="eyebrow">10 · Qwen2.5</div>
+      <div class="eyebrow">11 · Qwen2.5</div>
       <h2>1,578 Thai words in the vocabulary that the model has never seen</h2>
       <p class="tldr">Qwen2.5 already has Thai words in its vocabulary, but its own pre-tokenizer can never produce them. Fixing the pattern would cut Thai tokens by up to 42% - but those rows were never trained, and repairing only the rows gets about three quarters of the way back. For Qwen, the one-line fix is not free.</p>
     </header>
@@ -444,9 +462,39 @@ footer { padding-block: 40px 0; color: var(--muted); font-size: 13px; display: g
     </div>
   </section>
 
+<section id="recipes">
+  <header>
+    <div class="eyebrow">12 · Training recipes</div>
+    <h2>Training: an English penalty helps, balancing the mix by characters does not</h2>
+    <p class="tldr" id="recipes-tldr"></p>
+  </header>
+  <div id="recipes-mistral"></div>
+  <div id="recipes-qwen"></div>
+  <div id="recipes-belebele"></div>
+</section>
+
+<section id="writing">
+  <header>
+    <div class="eyebrow">13 · Writing test</div>
+    <h2>Writing Thai: retrofitted models are faster, not reliably better</h2>
+    <p class="tldr" id="writing-tldr"></p>
+  </header>
+  <div class="card">
+    <div class="head"><h3>Thai characters written per second</h3><div class="legend" id="lg-writing"></div></div>
+    <div id="ch-writing"></div>
+    <p class="caption" id="writing-caption"></p>
+  </div>
+  <div id="writing-tables" style="display:grid;gap:16px"></div>
+  <div class="card">
+    <div class="head"><h3>Retrofit against control, and against the original</h3></div>
+    <div class="tablewrap" id="writing-sum"></div>
+    <p class="caption" id="writing-sum-caption"></p>
+  </div>
+</section>
+
   <section id="corrections">
     <header>
-      <div class="eyebrow">11 · Corrections</div>
+      <div class="eyebrow">14 · Corrections</div>
       <h2>What the Week 1 notes got wrong</h2>
       <p class="tldr">Every earlier claim was re-checked against the data or the primary source before building on it.</p>
     </header>
@@ -455,7 +503,7 @@ footer { padding-block: 40px 0; color: var(--muted); font-size: 13px; display: g
 
   <section id="limits">
     <header>
-      <div class="eyebrow">12 · Limits and reproduction</div>
+      <div class="eyebrow">15 · Limits and reproduction</div>
       <h2>What this does not show</h2>
     </header>
     <div class="grid2">
@@ -468,7 +516,7 @@ footer { padding-block: 40px 0; color: var(--muted); font-size: 13px; display: g
   </section>
 
   <footer>
-    <div>Every number on this page is read from <code>results/</code> in the project repository, produced by the scripts listed above. Public data and public models only; CPU only.</div>
+    <div>Every number on this page is read from <code>results/</code> in the project repository, produced by the scripts listed above. Public data and public models only; no API spend; training runs on one laptop GPU.</div>
     <div id="foot-date"></div>
   </footer>
 </div>
@@ -617,7 +665,7 @@ function legend(host, items) {
   const q = rows.find(r => r.tokenizer === "Qwen2.5"), g4 = rows.find(r => r.tokenizer.startsWith("GPT-4 (")), m = rows.find(r => r.tokenizer === "Mistral-7B");
   const notes = [
     ["GPT-4 (cl100k): needs both", `Its vocabulary was learned behind the broken pattern, so fixing the pattern alone changes nothing (${fx(pen(g4, "T_act"))} → ${fx(pen(g4, "T_regex"))}). Even a perfect vocabulary stops at ${fx(pen(g4, "T_vocab"))}.`],
-    ["Qwen2.5: the pattern is the problem", `${Math.round(q.pretok_share * 100)}% of its excess is the pre-tokenizer. The pattern fix alone reaches ${fx(pen(q, "T_regex"))} - because its vocabulary already holds Thai words it cannot reach (section 10).`],
+    ["Qwen2.5: the pattern is the problem", `${Math.round(q.pretok_share * 100)}% of its excess is the pre-tokenizer. The pattern fix alone reaches ${fx(pen(q, "T_regex"))} - because its vocabulary already holds Thai words it cannot reach (section 11).`],
     ["Mistral-7B: all vocabulary", `It never cuts Thai before the vocabulary sees it, so a retrofit can reach all the damage: from ${fx(pen(m, "T_act"))} down to ${fx(pen(m, "T_vocab"))} with a strong Thai vocabulary. Chosen as the target.`],
   ];
   $("#diag-notes").append(...notes.map(([a, b]) => h("div", { class: "card" }, h("h3", {}, a), h("p", { class: "ink2", style: { fontSize: "14px" } }, b))));
@@ -932,6 +980,393 @@ function legend(host, items) {
   }
 })();
 
+/* ---------- training recipes ---------- */
+(function recipes() {
+  const M = DATA.mistral_adapt_runs || {};
+  const C = M["control_s1000"];
+  const P = M["retrofit-mistral-7b-th2483_s1000"];
+  const CB = M["retrofit-mistral-7b-th2483_s1000_charbal"];
+  const K = M["retrofit-mistral-7b-th2483_s1000_kl1"];
+  const B = DATA.belebele || {};
+  const Q3 = DATA.qwen3b_adapt || {};
+  const Q5 = DATA.qwen_adapt_runs || {};
+  const F = {};                       // numbers shared with the summary line
+
+  const f3 = v => v.toFixed(3);
+  const signed = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1);
+  const behind = g => Math.abs(g) < 0.02 ? "level" : `${(Math.abs(g) * 100).toFixed(1)}% ${g > 0 ? "behind" : "ahead"}`;
+  const row = (cells, me) => h("tr", { class: me ? "me" : null }, ...cells.map((c, i) => h("td", i ? { class: "r" } : {}, c)));
+  const table = (head, rows) => h("table", {},
+    h("thead", {}, h("tr", {}, ...head.map((x, i) => h("th", i ? { class: "r" } : {}, x)))),
+    h("tbody", {}, ...rows));
+
+  /* 1. Mistral-7B, 1,000 QLoRA steps */
+  function mistralBlock() {
+    const host = $("#recipes-mistral");
+    if (!host || !C || !P || !CB || !K || !C.results || !C.results.original) return;
+    const O = C.results.original;
+    const T = { control: C.results.trained, plain: P.results.trained, charbal: CB.results.trained, kl: K.results.trained };
+    if (!Object.values(T).every(r => r)) return;
+    const keys = ["wikipedia", "news", "social", "english"];
+    const drift = r => r.english_bpc / O.english_bpc - 1;   // English change vs untrained model
+    const defs = [
+      ["original, no training", O, "—", false],
+      ["control: same training, original tokenizer", T.control, pct(drift(T.control)), false],
+      ["retrofit, plain token-balanced mix", T.plain, pct(drift(T.plain)), false],
+      ["retrofit, character-balanced mix", T.charbal, pct(drift(T.charbal)), false],
+      ["retrofit + English KL penalty (recommended)", T.kl, pct(drift(T.kl)), true],
+    ];
+    const tbl = table(["Condition", "Wikipedia", "News", "Social", "English", "English vs original"],
+      defs.map(([lab, r, ex, me]) => row([lab, ...keys.map(k => f3(r[`${k}_bpc`])), ex], me)));
+
+    const eC = T.control.english_bpc, eP = T.plain.english_bpc;
+    const shareK = 1 - (T.kl.english_bpc - eC) / (eP - eC);       // share of the retrofit's extra English drift removed
+    const shareCB = 1 - (T.charbal.english_bpc - eC) / (eP - eC);
+    const thai3 = ["wikipedia", "news", "social"];
+    const klVsCtl = thai3.map(k => T.kl[`${k}_bpc`] / T.control[`${k}_bpc`] - 1);
+    const klBeatsPlain = thai3.every(k => T.kl[`${k}_bpc`] < T.plain[`${k}_bpc`]);
+    Object.assign(F, { dC: drift(T.control), dP: drift(T.plain), dCB: drift(T.charbal), dK: drift(T.kl), shareK, shareCB, klBeatsPlain });
+
+    const caption = `English bits per character against the untrained model: control ${pct(drift(T.control))}, plain retrofit ${pct(drift(T.plain))}, character-balanced ${pct(drift(T.charbal))}, KL penalty ${pct(drift(T.kl))}. ` +
+      `Against the control, the KL penalty removes ${Math.round(shareK * 100)}% of the retrofit's extra English drift; character balancing removes ${Math.round(shareCB * 100)}%. ` +
+      (klBeatsPlain ? "The KL run has lower Thai bits per character than the plain retrofit on all three registers. " : "") +
+      `Thai against the control: ${klVsCtl.map(x => pct(x)).join(", ")} (Wikipedia, news, social). ` +
+      "One run at one weight, and the control did not get the same penalty (REPORT §8.5).";
+
+    host.append(h("div", { class: "card" },
+      h("div", { class: "head" }, h("h3", {}, "Mistral-7B, 1,000 QLoRA steps: bits per character (lower is better)")),
+      h("div", { class: "tablewrap" }, tbl),
+      h("p", { class: "caption" }, caption)));
+  }
+
+  /* 2. Qwen2.5-3B-Instruct, 4-bit, 2,000 steps */
+  function qwenBlock() {
+    const host = $("#recipes-qwen");
+    const QC = Q3.control && Q3.control.results, QR = Q3.retrofit && Q3.retrofit.results;
+    if (!host || !QC || !QR || !QC.original || !QC.trained || !QR.mean_init || !QR.trained) return;
+    const O = QC.original, CT = QC.trained, RM = QR.mean_init, RT = QR.trained;
+    const keys = ["wikipedia", "news", "social", "instructions", "english"];
+    const names = ["Wikipedia", "News", "Social", "Thai chat", "English"];
+    const defs = [
+      ["original, no training", O, false],
+      ["control: same training, original tokenizer", CT, false],
+      ["retrofit, rows mean-initialised, untrained", RM, false],
+      ["retrofit: same training, retrofitted tokenizer", RT, true],
+    ];
+    const tbl = table(["Condition", ...names], defs.map(([lab, r, me]) => row([lab, ...keys.map(k => f3(r[`${k}_bpc`]))], me)));
+
+    const gaps = keys.map(k => RT[`${k}_bpc`] / CT[`${k}_bpc`] - 1);   // retrofit / control - 1
+    const thaiGaps = gaps.slice(0, 4);
+    F.qwenMin = Math.round(Math.min(...thaiGaps.map(Math.abs)) * 100);
+    F.qwenMax = Math.round(Math.max(...thaiGaps.map(Math.abs)) * 100);
+    const vsOrig = ["wikipedia", "news", "social"].map(k => RT[`${k}_bpc`] / O[`${k}_bpc`] - 1);
+
+    // same recipe on the 0.5B model, 2,000 GPU steps
+    const c5 = Q5["control_gpu2000"], r5 = Q5["retrofit-qwen2-5-instruct-ma-th3000_gpu2000"];
+    let tail = "";
+    if (c5 && r5 && c5.results && r5.results && c5.results.trained && r5.results.trained) {
+      const g5 = ["wikipedia", "news", "social"].map(k => r5.results.trained[`${k}_bpc`] / c5.results.trained[`${k}_bpc`] - 1);
+      const say5 = ["Wikipedia", "news", "social"].map((n, i) => (Math.abs(g5[i]) < 0.02 ? `level on ${n}` : `${behind(g5[i])} on ${n}`));
+      tail = ` The 0.5B model on the same recipe ended ${say5.join(", ")} after 2,000 steps (REPORT §8.5).`;
+    }
+
+    const caption = `Retrofit against the equally trained control: ${names.map((n, i) => `${n} ${behind(gaps[i])}`).join(", ")}. ` +
+      `Against the untrained original the retrofit's Thai is ${vsOrig.map(x => pct(x)).join(" / ")} (Wikipedia / news / social), so it has not yet caught up. ` +
+      `It reads Thai in about half the tokens, and English is unchanged.` + tail;
+
+    host.append(h("div", { class: "card", style: { marginTop: "16px" } },
+      h("div", { class: "head" }, h("h3", {}, "Qwen2.5-3B-Instruct, 4-bit, 2,000 steps: bits per character (lower is better)")),
+      h("div", { class: "tablewrap" }, tbl),
+      h("p", { class: "caption" }, caption)));
+  }
+
+  /* 3. Belebele reading comprehension */
+  function belebeleBlock() {
+    const host = $("#recipes-belebele");
+    if (!host) return;
+    const acc = key => B[key] && B[key].langs && B[key].langs.tha_Thai ? B[key].langs.tha_Thai.accuracy : null;
+    const cell = L => (L ? `${(L.accuracy * 100).toFixed(1)}% [${(L.ci95[0] * 100).toFixed(1)}–${(L.ci95[1] * 100).toFixed(1)}]` : "—");
+    const groups = [
+      { title: "Mistral-7B, 4-bit, 1,000 steps", rows: [
+        ["original, no training", "mistral_original"],
+        ["control: same training, original tokenizer", "mistral_control_s1000"],
+        ["retrofit, plain token-balanced mix", "mistral_retrofit_s1000"],
+        ["retrofit, character-balanced mix", "mistral_retrofit_s1000_charbal"],
+        ["retrofit + English KL penalty (recommended)", "mistral_retrofit_s1000_kl1", true] ] },
+      { title: "Qwen2.5-3B-Instruct, 4-bit, 2,000 steps", rows: [
+        ["original, no training", "qwen3b_original"],
+        ["control: same training, original tokenizer", "qwen3b_control_gpu2000"],
+        ["retrofit, same training", "qwen3b_retrofit_gpu2000"] ] },
+      { title: "Qwen2.5-0.5B-Instruct, 2,000 GPU steps (compare within this pair only)", rows: [
+        ["control: same training, original tokenizer", "qwen_control_gpu2000"],
+        ["retrofit, same training", "qwen_retrofit_gpu2000"] ] },
+    ];
+    const body = [];
+    for (const g of groups) {
+      const rows = g.rows.filter(([, key]) => B[key]);
+      if (!rows.length) continue;
+      body.push(h("tr", {}, h("td", { colspan: 3, style: { fontWeight: 600, color: "var(--ink)", paddingTop: "14px" } }, g.title)));
+      for (const [lab, key, me] of rows) {
+        const L = B[key].langs || {};
+        body.push(row([lab, cell(L.tha_Thai), cell(L.eng_Latn)], me));
+      }
+    }
+    if (!body.length) return;
+
+    // Thai gaps against the equally trained control, in points
+    const gap = (a, b) => (acc(a) != null && acc(b) != null ? (acc(a) - acc(b)) * 100 : null);
+    const items = [
+      ["character-balanced", gap("mistral_retrofit_s1000_charbal", "mistral_control_s1000"), "p = 0.004"],
+      ["KL penalty", gap("mistral_retrofit_s1000_kl1", "mistral_control_s1000"), "p = 0.96"],
+      ["Qwen2.5-3B retrofit", gap("qwen3b_retrofit_gpu2000", "qwen3b_control_gpu2000"), "p = 0.13"],
+      ["Qwen2.5-0.5B retrofit", gap("qwen_retrofit_gpu2000", "qwen_control_gpu2000"), "p = 0.39"],
+    ].filter(([, v]) => v != null);
+    const gapText = items.map(([n, v, p]) => `${n} ${signed(v)} points (${p})`).join(", ");
+
+    const caption = "Chance is 25%. Each cell is 900 questions, with the 95% interval in brackets. " +
+      `Thai against the equally trained control: ${gapText}. The p-values are from REPORT §8.5. ` +
+      "At 900 questions, gaps of about 4 points or less cannot be told apart from noise, so the English results and the small Thai gaps do not prove there is no cost.";
+
+    host.append(h("div", { class: "card", style: { marginTop: "16px" } },
+      h("div", { class: "head" }, h("h3", {}, "Reading test (Belebele): accuracy, Thai and English")),
+      h("div", { class: "tablewrap" }, table(["Condition", "Thai accuracy [95%]", "English accuracy [95%]"], body)),
+      h("p", { class: "caption" }, caption)));
+  }
+
+  mistralBlock();
+  qwenBlock();
+  belebeleBlock();
+
+  /* summary line under the heading */
+  const t = $("#recipes-tldr");
+  if (t) {
+    const parts = [];
+    if (F.dC != null) {
+      parts.push(`On Mistral-7B after 1,000 steps, the plain retrofit's English drifts ${pct(F.dP)} from the original model, against ${pct(F.dC)} for the control. ` +
+        `A penalty that holds English near the original removes ${Math.round(F.shareK * 100)}% of that extra drift` +
+        (F.klBeatsPlain ? " and costs no Thai against the plain retrofit." : ".") +
+        ` Balancing the mix by characters removes only ${Math.round(F.shareCB * 100)}%, and costs Thai.`);
+    }
+    if (F.qwenMin != null) {
+      parts.push(`On Qwen2.5-3B the retrofit stays ${F.qwenMin}-${F.qwenMax}% behind its control on every Thai register, and on the reading test the 3B gap is not statistically clear at this sample size.`);
+    }
+    if (parts.length) t.textContent = parts.join(" ");
+    else t.textContent = "The recipe results are pending: the training runs or Belebele data were not found in results/dashboard_data.json.";
+  }
+})();
+
+/* ---------- prune rule ---------- */
+(function prune() {
+  const P = DATA.prune_baselines;
+  const host = $("#prune-tb"), hostTh = $("#prune-th");
+  if (!Array.isArray(P) || !P.length) {
+    $("#prune-tldr").textContent = "The prune-rule baselines are not in the data yet. They come from results/PRUNE_BASELINES.md (src/prune_baselines.py).";
+    host.append(h("p", { class: "ink2" }, "Pending: results/prune_baselines.json"));
+    return;
+  }
+  const NAME = { "ours": "This project", "ours (EN only)": "This project, English only", "least used": "Least used (Csaki-style)", "last ids": "Last ids" };
+  const RULES = Object.keys(NAME);
+  const ks = [...new Set(P.map(r => r.k))].sort((a, b) => a - b);
+  const get = (v, k) => P.find(r => r.variant === v && r.k === k);
+  const K0 = Math.min(...ks);                       // strict budget (2,483)
+  const KB = Math.max(...ks);                       // largest budget tested (4,339)
+  const ours = get("ours", K0), enOnly = get("ours (EN only)", K0);
+  const least = get("least used", K0), last = get("last ids", K0), lastBig = get("last ids", KB);
+  const cap = P.find(r => r.variant === "ours" && r.possible === false);
+  const capK = cap ? cap.max_k : K0;
+  const sh = x => (x * 100).toFixed(1) + "%";
+  const ci = (arr, d = 2) => `${pct(arr[0], d)} to ${pct(arr[1], d)}`;
+
+  /* ---- headline numbers ---- */
+  const thAll = RULES.map(v => get(v, K0)).filter(Boolean).flatMap(r => [r.th_wikipedia_change, r.th_news_change, r.th_social_change]);
+  const sav = `${Math.round(-Math.max(...thAll) * 100)}-${Math.round(-Math.min(...thAll) * 100)}%`;
+  const leastChanged = Math.round((1 - least.en_wikipedia_identical) * 100);
+  $("#prune-tldr").innerHTML =
+    `At <strong>${int(K0)} slots</strong> every rule cuts Thai tokens by the same <strong>${sav}</strong>. ` +
+    `The rules differ only in who pays. Least-used pruning breaks <strong>${int(least.orphans)} entries</strong> into orphans and changes ` +
+    `<strong>about ${leastChanged}% of English documents</strong>. Last ids removes <strong>${int(last.pruned_used_by_english)} entries English uses</strong> at ${int(K0)} slots, ` +
+    `and English tokens rise <strong>${pct(lastBig.en_wikipedia_change, 0)}</strong> at ${int(KB)}. ` +
+    `This project's rule removes nothing English or code uses and leaves no orphans at ${int(K0)} slots, but it cannot free more than <strong>${int(capK)}</strong>.`;
+
+  /* ---- 1. English, code and orphans ---- */
+  const cols = ["English Wikipedia", "OPUS English", "Python", "English docs identical", "Removed entries English used", "Removed entries code used", "Orphans"];
+  const tb = h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Slots"), h("th", {}, "Rule"), ...cols.map(c => h("th", { class: "r" }, c)))));
+  const body = h("tbody");
+  for (const k of ks) for (const v of RULES) {
+    const r = get(v, k);
+    if (!r) continue;
+    const me = v === "ours" && k === K0;
+    if (r.possible === false) {
+      body.append(h("tr", { class: me ? "me" : null },
+        h("td", { class: "r" }, int(k)), h("td", {}, NAME[v]),
+        h("td", { colspan: String(cols.length), class: "ink2" }, `not possible: this rule frees at most ${int(r.max_k)}`)));
+      continue;
+    }
+    body.append(h("tr", { class: me ? "me" : null },
+      h("td", { class: "r" }, int(k)),
+      h("td", {}, NAME[v]),
+      h("td", { class: "r", "data-tip": `<b>${NAME[v]}, ${int(k)} slots</b><br>95% CI ${ci(r.en_wikipedia_ci)} (held-out English Wikipedia)` }, pct(r.en_wikipedia_change, 2)),
+      h("td", { class: "r" }, pct(r.en_opus_change, 2)),
+      h("td", { class: "r", "data-tip": `95% CI ${ci(r.code_ci)} (Python)` }, pct(r.code_change, 2)),
+      h("td", { class: "r" }, sh(r.en_wikipedia_identical)),
+      h("td", { class: "r", style: { color: r.pruned_used_by_english > 0 ? cssv("crit") : null } }, int(r.pruned_used_by_english)),
+      h("td", { class: "r", style: { color: r.pruned_used_by_code > 0 ? cssv("crit") : null } }, int(r.pruned_used_by_code)),
+      h("td", { class: "r", style: { color: r.orphans > 0 ? cssv("crit") : null } }, int(r.orphans))));
+  }
+  tb.append(body);
+  host.append(tb);
+  const ourChanged = sh(1 - ours.en_wikipedia_identical);
+  $("#prune-cap1").textContent =
+    `Changes are against base Mistral-7B on held-out text. Every row adds the same Thai pieces and merges; only the removed entries differ. ` +
+    `Least used = Csaki-style: remove the least-used entries, with no dependency check. Last ids = remove the highest ids, with no corpus. ` +
+    `"Docs identical" is the share of 4,000 English Wikipedia documents that get exactly the same token ids as before. ` +
+    `Orphans are kept entries the tokenizer can no longer produce, because a piece they are built from was removed. ` +
+    `This project's rule still changes ${ourChanged} of English documents, by ${pct(ours.en_wikipedia_change, 2)} in size, because a few held-out documents contain its removed pieces. Hover an English or Python value for its 95% interval.`;
+
+  /* ---- 2. Thai savings and collateral languages at the strict budget ---- */
+  const thCols = [["th_wikipedia_change", "Wikipedia"], ["th_news_change", "News"], ["th_social_change", "Social"], ["ko_change", "Korean"], ["ru_change", "Russian"], ["zh_change", "Chinese"], ["ja_change", "Japanese"]];
+  const t2 = h("table", {}, h("thead", {},
+    h("tr", {}, h("th", {}, ""), h("th", { colspan: "3", class: "r" }, "Thai tokens"), h("th", { colspan: "4", class: "r" }, "Other languages")),
+    h("tr", {}, h("th", {}, "Rule"), ...thCols.map(([, n]) => h("th", { class: "r" }, n)))));
+  const b2 = h("tbody");
+  const rowsK0 = RULES.map(v => get(v, K0)).filter(Boolean);
+  for (const v of RULES) {
+    const r = get(v, K0);
+    if (!r) continue;
+    const me = v === "ours";
+    b2.append(h("tr", { class: me ? "me" : null }, h("td", {}, NAME[v]), ...thCols.map(([key]) =>
+      h("td", { class: "r", style: { color: key.startsWith("th_") ? null : (r[key] > 0.2 ? cssv("crit") : null) } }, pct(r[key], 1)))));
+  }
+  t2.append(b2);
+  hostTh.append(t2);
+  const thSpread = Math.max(...thCols.slice(0, 3).map(([key]) => {
+    const v = rowsK0.map(r => r[key]);
+    return Math.max(...v) - Math.min(...v);
+  })) * 100;
+  $("#prune-cap2").textContent =
+    `Changes against base Mistral-7B at ${int(K0)} slots. Thai savings match across the four rules to within ${thSpread.toFixed(1)} points; last ids moves most, on social text. ` +
+    `What the rule decides is the other languages. Under English-only protection, Chinese costs ${pct(enOnly.zh_change, 1)} against ${pct(ours.zh_change, 1)} under this project's rule. ` +
+    `Korean costs ${pct(ours.ko_change, 0)} under this project's rule and ${pct(last.ko_change, 0)} under last ids: those are the unused entries any rule finds first. ` +
+    `Red marks an increase above 20%.`;
+})();
+
+/* ---------- writing test ---------- */
+(function writing() {
+  const host = $("#ch-writing");
+  const T = DATA.translate;
+  const SUMS = Object.entries(DATA.translate_summary || {}).map(([label, s]) => ({ label, ...s }));
+  const MODELS = [
+    { name: "Qwen2.5-0.5B-Instruct", arms: [["original", "qwen_original"], ["control", "qwen_control_gpu2000"], ["retrofit", "qwen_retrofit_gpu2000", true]] },
+    { name: "Qwen2.5-3B-Instruct, 4-bit", arms: [["original", "qwen3b_original"], ["control", "qwen3b_control_gpu2000"], ["retrofit", "qwen3b_retrofit_gpu2000", true]] },
+    { name: "Mistral-7B, 4-bit", arms: [["original", "mistral_original"], ["control", "mistral_control_s1000"], ["retrofit", "mistral_retrofit_s1000", true], ["retrofit + English KL", "mistral_retrofit_s1000_kl1", true]] },
+  ];
+  if (!T || !Object.keys(T).length) {
+    $("#writing-tldr").textContent = "Translation results are missing from the dashboard data, so this section is empty.";
+    return;
+  }
+  const COLOR = { "original": cssv("base"), "control": cssv("other"), "retrofit": cssv("accent"), "retrofit + English KL": cssv("aqua") };
+  for (const m of MODELS) m.runs = m.arms.map(([label, key, me]) => ({ label, key, me: !!me, r: T[key] })).filter(a => a.r);
+  const ALL = MODELS.flatMap(m => m.runs);
+  if (!ALL.length) {
+    $("#writing-tldr").textContent = "Translation results are missing from the dashboard data, so this section is empty.";
+    return;
+  }
+
+  const sign = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1);
+  const pf = p => (p < 0.001 ? "< 0.001" : p.toFixed(3));
+  const find = re => SUMS.find(s => re.test(s.label));
+  const Q05 = find(/^Qwen2\.5-0\.5B.*: retrofit vs control$/);
+  const Q3 = find(/^Qwen2\.5-3B.*: retrofit vs control$/);
+  const MI = find(/^Mistral-7B.*: retrofit vs control$/);
+  const MIK = find(/: retrofit \+ KL vs control$/);
+  const excl = s => s.ci95[0] > 0 || s.ci95[1] < 0;
+  const verdict = s => (!s ? "not measured" : s.ci95[0] > 0 ? "higher" : s.ci95[1] < 0 ? "lower" : "no different");
+  const sentence = (name, s) => (!s ? `${name}: not measured.`
+    : excl(s) ? `${name}: retrofit is ${Math.abs(s.diff).toFixed(1)} chrF ${s.diff > 0 ? "ahead of" : "behind"} control (p = ${pf(s.p)}).`
+    : `${name}: no clear difference from control (${sign(s.diff)} chrF, p = ${pf(s.p)}).`);
+  const sp = (name, s) => (s ? `${name} ${fx(s.speedup)}` : `${name} n/a`);
+
+  // speed ratios of retrofit arms against control
+  const speeds = [Q05, Q3, MI, MIK].filter(Boolean).map(s => s.speedup);
+  const sRange = speeds.length
+    ? `${Math.min(...speeds).toFixed(1)} to ${Math.max(...speeds).toFixed(1)}`
+    : "n/a";
+
+  // header text
+  $("#writing-tldr").textContent =
+    `Asked to translate English passages into Thai, a retrofitted model writes Thai ${sRange} times as fast as its control, ` +
+    `using fewer tokens per Thai character. Compared with control, its chrF is ${verdict(Q05)} on Qwen2.5-0.5B, ` +
+    `${verdict(Q3)} on Qwen2.5-3B and ${verdict(MI)} on Mistral-7B. chrF is a 0-100 score for how close the Thai is to a reference; higher is better.`;
+
+  // 1. speed bars, one shared scale
+  legend($("#lg-writing"), [["original", COLOR.original], ["control", COLOR.control], ["retrofit", COLOR.retrofit], ["retrofit + English KL", COLOR["retrofit + English KL"]]]);
+  const maxV = Math.max(...ALL.map(a => a.r.chars_per_s));
+  const top = Math.ceil(maxV / 25) * 25;
+  const ticks = [];
+  for (let v = 0; v <= top; v += 25) ticks.push(v);
+  const groups = MODELS.filter(m => m.runs.length);
+  groups.forEach((m, i) => {
+    host.append(h("div", { class: "muted", style: { fontSize: "12px", margin: i ? "12px 0 2px" : "0 0 2px" } }, `${m.name}, ${m.runs[0].r.n} passages`));
+    barChart(host, m.runs.map(a => ({
+      label: a.label,
+      value: a.r.chars_per_s,
+      color: COLOR[a.label],
+      strong: a.me,
+      tip: `<b>${m.name}</b><br>${a.label}: ${fmt(a.r.chars_per_s, 1)} Thai chars/s, ${fmt(a.r.tokens_per_100_chars_out, 1)} tokens per 100 Thai chars`,
+    })), { max: top, fmtV: v => fmt(v, 1), ticks: i === groups.length - 1 ? ticks : null, fmtT: v => v });
+  });
+  $("#writing-caption").textContent =
+    `Thai characters per second, one passage at a time, on the laptop GPU. Tokens per second are about the same for retrofit and control, ` +
+    `so the gain comes from fewer tokens per Thai character. Speed against control: ` +
+    `${sp("Qwen 0.5B", Q05)}, ${sp("Qwen 3B", Q3)}, ${sp("Mistral 7B", MI)}, ${sp("Mistral 7B + KL", MIK)}.`;
+
+  // 2. one table per model
+  const tb = $("#writing-tables");
+  for (const m of groups) {
+    const ctl = m.runs.find(a => a.label === "control");
+    const t = h("table", {},
+      h("thead", {}, h("tr", {},
+        h("th", {}, "Arm"), h("th", { class: "r" }, "chrF"), h("th", { class: "r" }, "Thai chars/s"),
+        h("th", { class: "r" }, "Tokens per 100 Thai chars"), h("th", { class: "r" }, "GPU-s per 1k Thai chars"),
+        h("th", { class: "r" }, "Ran to the length limit"))),
+      h("tbody", {}, ...m.runs.map(a => h("tr", { class: a.me ? "me" : null },
+        h("td", {}, a.label),
+        h("td", { class: "r" }, fmt(a.r.chrf, 1)),
+        h("td", { class: "r" }, fmt(a.r.chars_per_s, 1)),
+        h("td", { class: "r" }, fmt(a.r.tokens_per_100_chars_out, 1)),
+        h("td", { class: "r" }, fmt(a.r.gpu_s_per_1k_chars, 1)),
+        h("td", { class: "r" }, `${a.r.hit_budget ?? "n/a"} of ${a.r.n}`)))));
+    tb.append(h("div", { class: "card" },
+      h("div", { class: "head" }, h("h3", {}, `${m.name}: ${m.runs[0].r.n} passages`)),
+      h("div", { class: "tablewrap" }, t),
+      h("p", { class: "caption" },
+        `Ran to the length limit: passages where the model never stopped on its own` +
+        (ctl ? ` (control: ${ctl.r.hit_budget} of ${ctl.r.n})` : "") +
+        `. Scores here are not cut for loops; the loop-cut versions are in results/TRANSLATE.md.`)));
+  }
+
+  // 3. comparisons
+  const rowsS = SUMS.map(s => {
+    const m = s.label.match(/^(.*?) \(([^)]*)\): (.*)$/);
+    return h("tr", {},
+      h("td", {}, h("div", {}, m ? m[3] : s.label), m ? h("div", { class: "muted", style: { fontSize: "12px" } }, `${m[1]}, ${m[2]}`) : null),
+      h("td", { class: "r" }, sign(s.diff)),
+      h("td", { class: "r" }, `[${sign(s.ci95[0])}, ${sign(s.ci95[1])}]`),
+      h("td", { class: "r" }, pf(s.p)),
+      h("td", { class: "r" }, fx(s.speedup, 2)));
+  });
+  $("#writing-sum").append(h("table", {},
+    h("thead", {}, h("tr", {},
+      h("th", {}, "Comparison"), h("th", { class: "r" }, "chrF difference"), h("th", { class: "r" }, "95% interval"),
+      h("th", { class: "r" }, "p"), h("th", { class: "r" }, "Thai written, times as fast"))),
+    h("tbody", {}, ...rowsS)));
+  $("#writing-sum-caption").textContent =
+    `Paired bootstrap over passages, 95% interval. Difference = first arm minus second, in chrF points (0-100). ` +
+    `${sentence("Qwen2.5-0.5B", Q05)} ${sentence("Qwen2.5-3B", Q3)} ${sentence("Mistral-7B", MI)} ${sentence("Mistral-7B with English KL", MIK)} ` +
+    `Mistral-7B has only ${groups.find(m => m.name.startsWith("Mistral"))?.runs[0].r.n ?? "few"} passages, so its intervals are wide. ` +
+    `The trained arms run an unmerged LoRA adapter, which slows them down, so compare speed with control rather than with the original.`;
+})();
+
 /* ---------- 11. corrections ---------- */
 (function fixes() {
   const F = [
@@ -941,7 +1376,7 @@ function legend(host, items) {
     ["wrong", "The fixed-size method is untested on a non-delimited script.", "Csaki et al. (2023) replaced ~5,000 GPT-2 tokens with Thai ones at fixed size. This project's contribution is narrower: the decomposition, the Qwen finding, English-and-code protection by construction, per-register results and the collateral cost."],
     ["narrow", "Typhoon added 5,000 Thai tokens.", "Its tokenizer file grows by 3,219 entries (32,000 → 35,219); the paper trained a 5,000-piece model but does not explain the gap. Its 2.62× figure is against GPT-4's tokenizer, not Mistral's."],
     ["narrow", "BrahmicTokenizer: 26.7% fewer tokens at fixed size.", "The 26.7% is against a different tokenizer (Mistral-Nemo's Tekken), and its first stage shrinks o200k from 200,019 to 131,072 entries - deleting all of o200k's Thai tokens."],
-    ["narrow", "\"No retraining.\"", "True for the vocabulary size and for pretraining; false for the swapped rows, which must be re-set (section 9)."],
+    ["narrow", "\"No retraining.\"", "True for the vocabulary size and for pretraining; false for the swapped rows, which must be re-set (section 10)."],
     ["fixed", "This project's own first prune list.", "It protected English prose only and freed code pieces an English deployment needs. Adding raw Python to the protected text fixed it and cut Mistral's free slots from 4,471 to 2,483."],
   ];
   $("#fixes").append(...F.map(([t, a, b]) => h("div", { class: "fix" }, h("div", { class: "tag " + t }, t === "narrow" ? "narrowed" : t === "fixed" ? "fixed" : "wrong"), h("div", {}, h("p", {}, a), h("p", {}, b)))));
@@ -952,14 +1387,15 @@ function legend(host, items) {
   const L = [
     "Only self-hosted open-weight deployments can use this. A hosted API's tokenizer cannot be changed.",
     "The retrofit is deployment-specific: slots are freed from languages the protected text does not contain (section 8).",
-    "Everything but one marked extra ran on a CPU: the full embedding comparison used small models (BLOOM-560m, Qwen2.5-0.5B); Mistral-7B was tuned for 160 steps on the CPU and, as the extra, 400 QLoRA steps in 4-bit on a laptop GPU. Quality is bits per character only - not downstream task quality.",
+    "The tokenizer work ran on a CPU. Model training is small: the embedding comparison used BLOOM-560m and Qwen2.5-0.5B on the CPU; the two-arm runs (Mistral-7B 1,000 QLoRA steps, Qwen2.5-0.5B and 3B 2,000 steps, 4-bit where marked) ran on one laptop GPU. Each recipe is one run, and the control did not get the KL penalty.",
+    "Task quality is tested only by Belebele reading (near chance for the small models) and English-to-Thai translation (chrF); there is no human evaluation.",
     "The social domain is small (189k evaluation characters) and comes from brand-monitoring posts; OPUS-100 is partly subtitle text.",
     "Slots are allocated greedily, one merge at a time; an integer program could do slightly better. 98 of the top-100 candidate words become single tokens at 2,483 slots; the other two cost 2 tokens instead of 9 and 12.",
   ];
   $("#limits-list").append(...L.map(x => h("li", {}, x)));
-  const R = [["Week 2", "run_decomposition.py", "DECOMPOSITION.md"], ["Week 3", "candidates.py", "CANDIDATES.md"], ["Week 4", "retrofit.py, verify_retrofit.py", "RETROFIT_CHECKS.md"], ["Week 5", "evaluate.py, run_baseline.py --retrofits", "EVALUATION.md"], ["Week 6", "robustness.py, embed_adapt.py", "ROBUSTNESS.md, EMBED_ADAPT_*.md"], ["Qwen", "qwen_unreachable.py, qwen_repair.py", "QWEN_UNREACHABLE.md"], ["Report", "-", "REPORT.md"]];
+  const R = [["Week 2", "run_decomposition.py", "DECOMPOSITION.md"], ["Week 3", "candidates.py", "CANDIDATES.md"], ["Week 4", "retrofit.py, verify_retrofit.py", "RETROFIT_CHECKS.md"], ["Week 5", "evaluate.py, run_baseline.py --retrofits", "EVALUATION.md"], ["Week 6", "robustness.py, embed_adapt.py", "ROBUSTNESS.md, EMBED_ADAPT_*.md"], ["Qwen", "qwen_unreachable.py, qwen_repair.py", "QWEN_UNREACHABLE.md"], ["Training", "qwen_adapt.py, mistral_adapt_gpu.py, belebele_eval.py", "qwen*_adapt_*.json, mistral_adapt_*.json, belebele_*.json"], ["Prune rule", "prune_baselines.py", "PRUNE_BASELINES.md"], ["Writing", "translate_eval.py", "TRANSLATE.md"], ["Report", "-", "REPORT.md"]];
   const t = $("#repro");
   t.append(h("thead", {}, h("tr", {}, h("th", {}, "Step"), h("th", {}, "src/"), h("th", {}, "results/"))), h("tbody", {}, ...R.map(r => h("tr", {}, ...r.map(c => h("td", {}, h("code", {}, c)))))));
-  $("#foot-date").textContent = "Built 28 September 2026.";
+  $("#foot-date").textContent = "Built 30 November 2026.";
 })();
 </script>
